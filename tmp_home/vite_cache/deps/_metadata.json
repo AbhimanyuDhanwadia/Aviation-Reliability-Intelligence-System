@@ -1,0 +1,73 @@
+{
+  "hash": "68454f59",
+  "configHash": "3c3e0ecd",
+  "lockfileHash": "94642d98",
+  "browserHash": "31f57ba0",
+  "optimized": {
+    "react": {
+      "src": "../../../frontend/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "4c22c2af",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../../frontend/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "4babe1e3",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../frontend/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "013a6116",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../../frontend/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "1e669e71",
+      "needsInterop": true
+    },
+    "axios": {
+      "src": "../../../frontend/node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "324e92f6",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../../frontend/node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "cbf4f791",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../../frontend/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "2cbe1ec3",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../../frontend/node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "fedb089e",
+      "needsInterop": false
+    },
+    "recharts": {
+      "src": "../../../frontend/node_modules/recharts/es6/index.js",
+      "file": "recharts.js",
+      "fileHash": "0a68dade",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-MVRO46Y6": {
+      "file": "chunk-MVRO46Y6.js"
+    },
+    "chunk-KEW3XF5E": {
+      "file": "chunk-KEW3XF5E.js"
+    },
+    "chunk-G3PMV62Z": {
+      "file": "chunk-G3PMV62Z.js"
+    }
+  }
+}

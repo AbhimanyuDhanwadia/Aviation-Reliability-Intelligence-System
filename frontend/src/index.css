@@ -1,0 +1,191 @@
+/* ── AeroTrack Global Design System ────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --c-bg:          #040508;
+  --c-surface:     #0c1018;
+  --c-surface-2:   #131925;
+  --c-border:      rgba(183, 196, 255, 0.1);
+  --c-primary:     #b7c4ff;
+  --c-primary-dk:  #0052ff;
+  --c-accent:      #ffb77d;
+  --c-text:        #dfe2eb;
+  --c-muted:       rgba(141, 144, 162, 0.6);
+  --c-green:       #4ade80;
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #434656; border-radius: 10px; }
+
+/* ── Selection ───────────────────────────────────────────────────── */
+::selection { background: rgba(0, 82, 255, 0.28); }
+
+/* ── Grain Animation ─────────────────────────────────────────────── */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10%       { transform: translate(-2%, -3%); }
+  20%       { transform: translate(3%, 1%); }
+  30%       { transform: translate(-1%, 4%); }
+  40%       { transform: translate(2%, -2%); }
+  50%       { transform: translate(-3%, 3%); }
+  60%       { transform: translate(1%, -4%); }
+  70%       { transform: translate(4%, 2%); }
+  80%       { transform: translate(-2%, -1%); }
+  90%       { transform: translate(3%, 4%); }
+}
+
+/* ── Preloader ───────────────────────────────────────────────────── */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ── Plane Takeoff ───────────────────────────────────────────────── */
+@keyframes takeoffFlight {
+  0%   { bottom: 18%; left: -10%; opacity: 0; }
+  5%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { bottom: 65%; left: 108%; opacity: 0; }
+}
+
+@keyframes trailFade {
+  0%, 100% { opacity: 0; }
+  10%, 80%  { opacity: 1; }
+}
+
+/* ── Page Transition ─────────────────────────────────────────────── */
+.gsap-view-enter { opacity: 0; transform: scale(1.02) translateY(8px); }
+.gsap-view-leave { opacity: 0; transform: scale(0.98) translateY(-4px); }
+
+/* ── Lenis smooth scroll wrapper ─────────────────────────────────── */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* ── Bento card spotlight ─────────────────────────────────────────── */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--c-border);
+  background: rgba(13, 18, 30, 0.7);
+  backdrop-filter: blur(16px);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+.bento-card:hover { border-color: rgba(183, 196, 255, 0.22); transform: translateY(-2px); }
+.bento-card .spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(0,82,255,0.12), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bento-card:hover .spotlight { opacity: 1; }
+
+/* ── Magnetic tab ────────────────────────────────────────────────── */
+.mag-tab { will-change: transform; display: inline-block; }
+
+/* ── Floating nav pill ────────────────────────────────────────────── */
+.floating-nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 6px;
+  border-radius: 100px;
+  background: rgba(10, 14, 28, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(183, 196, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  white-space: nowrap;
+}
+
+/* ── GSAP Counter ────────────────────────────────────────────────── */
+.gsap-counter { font-variant-numeric: tabular-nums; }
+
+/* ── Clip text utility ────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(125deg, #b7c4ff 0%, #6b8bff 40%, #0052ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animate bounce ──────────────────────────────────────────────── */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ── Pulse ───────────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50%       { opacity: 0.7; box-shadow: 0 0 8px 2px currentColor; }
+}
+
+/* ── Fade anims ──────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Spin ────────────────────────────────────────────────────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Shimmer (skeleton loader) ───────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(183,196,255,0.04) 25%,
+    rgba(183,196,255,0.1)  50%,
+    rgba(183,196,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite linear;
+  border-radius: 8px;
+}

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AeroReliability Intelligence | Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#ffddd8",
+              "on-secondary-fixed-variant": "#6e3900",
+              "surface-bright": "#353940",
+              "on-tertiary": "#690003",
+              "on-tertiary-fixed-variant": "#930005",
+              "outline-variant": "#434656",
+              "surface-variant": "#31353c",
+              "secondary-fixed": "#ffdcc3",
+              "on-tertiary-fixed": "#410001",
+              "on-surface": "#dfe2eb",
+              "on-secondary-fixed": "#2f1500",
+              "tertiary-container": "#cc0d11",
+              "on-secondary": "#4d2600",
+              "on-background": "#dfe2eb",
+              "tertiary-fixed": "#ffdad5",
+              "surface-container-low": "#181c22",
+              "surface": "#10141a",
+              "primary-fixed": "#dde1ff",
+              "surface-tint": "#b7c4ff",
+              "outline": "#8d90a2",
+              "surface-container-lowest": "#0a0e14",
+              "primary-fixed-dim": "#b7c4ff",
+              "inverse-surface": "#dfe2eb",
+              "on-primary-container": "#dfe3ff",
+              "error": "#ffb4ab",
+              "background": "#10141a",
+              "on-primary": "#002682",
+              "on-secondary-container": "#603100",
+              "on-primary-fixed-variant": "#0038b6",
+              "tertiary-fixed-dim": "#ffb4aa",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#1c2026",
+              "surface-dim": "#10141a",
+              "secondary-container": "#fd8b00",
+              "on-primary-fixed": "#001452",
+              "inverse-on-surface": "#2d3137",
+              "primary-container": "#0052ff",
+              "surface-container-high": "#262a31",
+              "surface-container-highest": "#31353c",
+              "secondary": "#ffb77d",
+              "primary": "#b7c4ff",
+              "on-error": "#690005",
+              "tertiary": "#ffb4aa",
+              "on-surface-variant": "#c3c5d9",
+              "secondary-fixed-dim": "#ffb77d",
+              "inverse-primary": "#004ced"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-panel {
+        backdrop-filter: blur(12px);
+        background: rgba(24, 28, 34, 0.7);
+      }
+      .hud-glow {
+        box-shadow: 0 0 40px rgba(0, 82, 255, 0.06);
+      }
+      .scanline {
+        background: linear-gradient(to bottom, transparent 50%, rgba(183, 196, 255, 0.02) 50%);
+        background-size: 100% 4px;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-white overflow-x-hidden">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-xl shadow-[0_0_40px_rgba(0,82,255,0.06)] border-b border-outline-variant/15">
+<div class="flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="text-xl font-black tracking-tighter bg-gradient-to-br from-[#b7c4ff] to-[#0052ff] bg-clip-text text-transparent font-headline">
+                    AeroReliability Intelligence
+                </span>
+<div class="h-4 w-[1px] bg-outline-variant/30 hidden md:block"></div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-[#b7c4ff] border-b-2 border-[#b7c4ff] pb-1 font-headline font-bold tracking-tight text-sm" href="#">Radar</a>
+<a class="text-[#dfe2eb]/60 hover:text-[#dfe2eb] transition-colors font-headline font-bold tracking-tight text-sm" href="#">Fleet Tracker</a>
+<a class="text-[#dfe2eb]/60 hover:text-[#dfe2eb] transition-colors font-headline font-bold tracking-tight text-sm" href="#">Analytics</a>
+<a class="text-[#dfe2eb]/60 hover:text-[#dfe2eb] transition-colors font-headline font-bold tracking-tight text-sm" href="#">Reliability</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-sm text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-48 text-on-surface" placeholder="Search Global Registry..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-[#31353c]/40 transition-all active:scale-95 duration-200 rounded-lg">
+<span class="material-symbols-outlined text-primary-fixed-dim">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#31353c]/40 transition-all active:scale-95 duration-200 rounded-lg">
+<span class="material-symbols-outlined text-primary-fixed-dim">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Grid -->
+<main class="pt-24 pb-12 px-8 max-w-[1600px] mx-auto grid grid-cols-12 gap-6 relative">
+<!-- Left Sidebar (Technical Stats & Context) -->
+<aside class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">radar</span>
+</div>
+<h3 class="font-headline text-xs font-bold uppercase tracking-widest text-primary mb-4">System Operational Status</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold">Reliability Accuracy</p>
+<p class="text-3xl font-headline font-bold text-on-surface">99.9<span class="text-primary-container">%</span></p>
+</div>
+<div class="flex items-center gap-1 text-secondary text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                            ACTIVE
+                        </div>
+</div>
+<div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[99.9%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-2">
+<div class="bg-surface-container p-2 rounded border border-outline-variant/5">
+<p class="text-[8px] text-outline uppercase">Latency</p>
+<p class="text-xs font-bold font-mono">14ms</p>
+</div>
+<div class="bg-surface-container p-2 rounded border border-outline-variant/5">
+<p class="text-[8px] text-outline uppercase">Uptime</p>
+<p class="text-xs font-bold font-mono">365:04:12</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<h3 class="font-headline text-xs font-bold uppercase tracking-widest text-primary mb-6">Technical Stack Architecture</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-lowest flex items-center justify-center rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary">bolt</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Vite</p>
+<p class="text-[10px] text-outline">Optimized Build Core</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-lowest flex items-center justify-center rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary">deployed_code</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">React</p>
+<p class="text-[10px] text-outline">Component Logic Layer</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-lowest flex items-center justify-center rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary">api</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">FastAPI</p>
+<p class="text-[10px] text-outline">High-Performance Backend</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 overflow-hidden relative">
+<img alt="Global Aviation Network" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale mix-blend-overlay" data-alt="Abstract cinematic view of interconnected aviation flight paths globally represented with glowing blue lines on a dark sphere background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGizv8WWrsgIEiP4iTS9owEqF3BS6csNHDIbsUpKN0EduxyabDM0tS3Yd_RoAqh8Mr0qmpUcjkgJPBN05yJ5QwiYdvUzynCE7WUA0m5CPsoRg8DuJzR0CNT9xWuCWzWgpzo0VF2Do0kSrR7mtpQpHdw3iHPWKS6B3yjvM0jZOfwc0JGQcSPEU3kGS2f9YCTu2jJPJcVbmk-ZgBPHif0AKLfJFWw5CTvf1z2TPu6gxHzi_jUlA1s36T7eveF8s558Fy63ckP_ETkhI"/>
+<div class="relative z-10">
+<h3 class="font-headline text-xs font-bold uppercase tracking-widest text-primary mb-2">Network Vector</h3>
+<p class="text-[11px] text-on-surface-variant leading-relaxed mb-4">Global telemetry integration from over 450 international air traffic nodes.</p>
+<button class="w-full py-2 bg-primary-container text-white text-xs font-bold rounded hover:opacity-90 transition-opacity">
+                        VIEW GLOBAL MAP
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Center Content (Bento Grid Infographic) -->
+<div class="col-span-12 lg:col-span-9 space-y-6">
+<!-- Hero Header Section -->
+<div class="relative h-[400px] rounded-2xl overflow-hidden border border-outline-variant/15 group">
+<img alt="Modern Flight Deck" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Ultra-modern aircraft cockpit with glowing digital displays and amber controls at dusk with soft interior lighting and technical detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLvxkgA02U6v3x4p6TKDgfAhPYgBSFEMnhSGrFR-b877tuh0RRckDF9dVRzaWZ0LPmF42b7Zg0NCjc6a7DNYs4giklri9SPgqRK9Gm6WL6nS7VbCX8tMtRovU9p2pqI6lp9ykxW8Bx6lbwrhXwFRpbYfmsUz_Aqj_oB4zMXAWzC6XJkU4NoeEyWRpr_vNpmZKrm9PFnvuwQISyyBy0nv7AB4QRVIVbxN1gBi3nuzxMLyYDHHgh2I5mK5Sz0nnDjuyp_TYLNi-w5gA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-12 w-full max-w-3xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold tracking-widest rounded border border-primary/30">COMMAND PROTOCOL V2.4</span>
+<span class="px-2 py-0.5 bg-surface-variant/40 text-on-surface-variant text-[10px] font-bold tracking-widest rounded border border-outline-variant/20">SECTOR 7G</span>
+</div>
+<h1 class="text-5xl font-headline font-black tracking-tight text-on-surface mb-4 leading-none uppercase">Synthetic Horizon<br/><span class="text-primary">Intelligence</span></h1>
+<p class="text-on-surface-variant text-base max-w-xl leading-relaxed">
+                        The next evolution in aviation reliability. Leveraging atmospheric layering and tonal depth to provide a clear, predictive dashboard for high-stakes flight operations.
+                    </p>
+</div>
+<div class="absolute top-8 right-8 flex gap-4">
+<div class="bg-black/40 backdrop-blur-md p-4 rounded-xl border border-white/10 flex flex-col items-center">
+<span class="text-2xl font-headline font-bold text-primary">24k</span>
+<span class="text-[8px] text-outline uppercase font-bold">Flights/HR</span>
+</div>
+<div class="bg-black/40 backdrop-blur-md p-4 rounded-xl border border-white/10 flex flex-col items-center">
+<span class="text-2xl font-headline font-bold text-secondary">0.0%</span>
+<span class="text-[8px] text-outline uppercase font-bold">Loss Rate</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Main -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- How it Works 01 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col gap-4 group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-container-lowest rounded-lg border border-outline-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">settings_input_component</span>
+</div>
+<span class="text-outline font-headline font-bold text-2xl opacity-20">01</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-2">Telemetry Ingestion</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Real-time data streaming from aircraft sensors via encrypted satellite uplinks. Our FastAPI backend processes 100k events/sec.</p>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<div class="flex gap-1">
+<span class="w-1 h-3 bg-primary rounded-full"></span>
+<span class="w-1 h-3 bg-primary rounded-full"></span>
+<span class="w-1 h-3 bg-primary/20 rounded-full"></span>
+</div>
+<span class="text-[10px] font-bold text-primary">BUFFERING...</span>
+</div>
+</div>
+<!-- How it Works 02 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-container-lowest rounded-lg border border-outline-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+</div>
+<span class="text-outline font-headline font-bold text-2xl opacity-20">02</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-2">Pattern Recognition</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Advanced algorithms identify mechanical fatigue and environmental hazards before they impact flight performance.</p>
+</div>
+<div class="mt-auto pt-4">
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+</div>
+</div>
+<!-- How it Works 03 -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-surface-container-lowest rounded-lg border border-outline-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">monitor_heart</span>
+</div>
+<span class="text-outline font-headline font-bold text-2xl opacity-20">03</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface mb-2">Predictive Logic</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">The frontend visualization layer renders real-time HUD alerts, allowing controllers to make split-second decisions.</p>
+</div>
+<div class="mt-auto pt-4 flex gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+<!-- Large Stats Visualization Card -->
+<div class="md:col-span-2 bg-surface-container-low rounded-xl border border-outline-variant/10 overflow-hidden flex flex-col md:flex-row">
+<div class="p-8 md:w-1/2 flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Fleet Reliability Index</h3>
+<p class="text-sm text-on-surface-variant mb-6">Aggregate performance data from the last 24 hours of global operations.</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-xs">
+<span class="text-outline">Engine Integrity</span>
+<span class="text-on-surface font-bold">94.2%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full">
+<div class="h-full bg-primary w-[94.2%]"></div>
+</div>
+<div class="flex justify-between text-xs pt-2">
+<span class="text-outline">Avionics Drift</span>
+<span class="text-on-surface font-bold">0.003%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-lowest rounded-full">
+<div class="h-full bg-secondary w-[10%]"></div>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 bg-surface-container p-8 border-l border-outline-variant/10 relative">
+<div class="absolute inset-0 scanline opacity-30"></div>
+<div class="relative z-10 h-full flex flex-col justify-center items-center text-center">
+<div class="mb-4 relative">
+<span class="material-symbols-outlined text-8xl text-primary/10">radar</span>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-3xl font-headline font-bold text-primary">LIVE</span>
+</div>
+</div>
+<p class="text-[10px] text-outline uppercase tracking-tighter mb-1">Current Sector Load</p>
+<p class="text-4xl font-headline font-black text-on-surface">1,204 <span class="text-sm font-normal text-outline">vessels</span></p>
+</div>
+</div>
+</div>
+<!-- Technical Pips/Status Info Card -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<h3 class="font-headline text-xs font-bold uppercase tracking-widest text-primary mb-4">Command Logs</h3>
+<div class="font-mono text-[10px] space-y-2 text-on-surface-variant">
+<div class="flex gap-2">
+<span class="text-secondary">[08:42:11]</span>
+<span>AUTH: SYSTEM_ROOT ENABLED</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary">[08:42:15]</span>
+<span>QUERY: FETCH_PATH_SECTOR_A4</span>
+</div>
+<div class="flex gap-2">
+<span class="text-outline">[08:42:18]</span>
+<span>DATA: 142 PACKETS RECV</span>
+</div>
+<div class="flex gap-2">
+<span class="text-error">[08:42:22]</span>
+<span>WARN: LATENCY_THRESHOLD_EXCEEDED</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary">[08:42:25]</span>
+<span>SYNC: COORD_LAT_LON_44.3</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/10 flex justify-between items-center">
+<span class="text-[8px] text-outline font-bold">ENCRYPTION: AES-256</span>
+<div class="flex gap-0.5">
+<div class="w-1.5 h-1.5 bg-primary"></div>
+<div class="w-1.5 h-1.5 bg-primary/40"></div>
+<div class="w-1.5 h-1.5 bg-primary/20"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Navigation Anchor (Hidden on Mobile) -->
+<aside class="hidden xl:flex h-full w-64 fixed left-0 top-16 bg-[#181c22] border-r border-[#434656]/15 flex-col py-6 gap-2">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-primary/20">
+<img alt="User System Operator" class="w-full h-full object-cover" data-alt="Close up portrait of a male system operator with glasses looking focused, cinematic low key lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXGmubMx_xg3DJ5ic6yB9LdBzIJ2tcy06eG8WP_x8OHZ9VM2CqeFdtmkd51IhuRvQdK6SOrT_WyZn2YQNpCZkSlRZPYiDhgBtDdBdOGl2LS6mcLZSWJ6gHlkF74Rw2iH4fL1P8SBfx_WCJCzmI42DErM82FLyAyE2loAD2UBJXvKSrLw9jK__gcN-hqDrO_zx9BJ1FJr6cw40MIqxuOJRaZ0DsIh9dR7Obwb7WM5C8dtTgZ42JBwISc0WxXqmwLM_WRd2kQipGVqk"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface font-headline">Command Center</p>
+<p class="text-[9px] text-outline uppercase">Sector 7G - Active</p>
+</div>
+</div>
+</div>
+<a class="mx-2 px-4 py-3 bg-gradient-to-r from-[#0052ff]/20 to-transparent text-[#b7c4ff] border-l-4 border-[#b7c4ff] flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-lg">radar</span>
+<span class="font-['Inter'] text-sm font-medium">Global Radar</span>
+</a>
+<a class="mx-2 px-4 py-3 text-[#dfe2eb]/50 hover:bg-[#1c2026] hover:text-[#b7c4ff] flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-lg">settings_input_component</span>
+<span class="font-['Inter'] text-sm font-medium">Telemetry</span>
+</a>
+<a class="mx-2 px-4 py-3 text-[#dfe2eb]/50 hover:bg-[#1c2026] hover:text-[#b7c4ff] flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-lg">monitor_heart</span>
+<span class="font-['Inter'] text-sm font-medium">Fleet Health</span>
+</a>
+<a class="mx-2 px-4 py-3 text-[#dfe2eb]/50 hover:bg-[#1c2026] hover:text-[#b7c4ff] flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-lg">build</span>
+<span class="font-['Inter'] text-sm font-medium">Maintenance</span>
+</a>
+<a class="mx-2 px-4 py-3 text-[#dfe2eb]/50 hover:bg-[#1c2026] hover:text-[#b7c4ff] flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-lg">terminal</span>
+<span class="font-['Inter'] text-sm font-medium">System Logs</span>
+</a>
+</aside>
+<!-- Footer -->
+<footer class="bg-[#0a0e14] border-t border-[#434656]/15 py-12 px-8 mt-12">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="col-span-1 md:col-span-1">
+<span class="font-['Space_Grotesk'] font-bold text-[#dfe2eb] text-xl block mb-4 uppercase tracking-tighter">AERO RELIABILITY</span>
+<p class="font-['Inter'] text-xs uppercase tracking-widest text-[#dfe2eb]/40 leading-relaxed">
+                    Synthetic Horizon Protocol enabled. Providing sub-millisecond precision for global flight operations.
+                </p>
+</div>
+<div>
+<h4 class="text-primary font-headline text-[10px] font-bold uppercase tracking-widest mb-6">Documentation</h4>
+<ul class="space-y-3">
+<li><a class="text-[#dfe2eb]/40 hover:text-[#dfe2eb] text-xs transition-colors" href="#">System Status</a></li>
+<li><a class="text-[#dfe2eb]/40 hover:text-[#dfe2eb] text-xs transition-colors" href="#">API Documentation</a></li>
+<li><a class="text-[#dfe2eb]/40 hover:text-[#dfe2eb] text-xs transition-colors" href="#">Safety Protocols</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-primary font-headline text-[10px] font-bold uppercase tracking-widest mb-6">Legal</h4>
+<ul class="space-y-3">
+<li><a class="text-[#dfe2eb]/40 hover:text-[#dfe2eb] text-xs transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-[#dfe2eb]/40 hover:text-[#dfe2eb] text-xs transition-colors" href="#">Telemetry Terms</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-primary font-headline text-[10px] font-bold uppercase tracking-widest mb-6">Contact</h4>
+<p class="text-[#dfe2eb]/40 text-xs mb-4">support@aeroreliability.sys</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">public</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">share</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto border-t border-outline-variant/10 mt-12 pt-8 text-center">
+<p class="font-['Inter'] text-[10px] uppercase tracking-[0.2em] text-[#dfe2eb]/40">
+                © 2024 Aviation Reliability Intelligence. Synthetic Horizon Protocol enabled.
+            </p>
+</div>
+</footer>
+</body></html>

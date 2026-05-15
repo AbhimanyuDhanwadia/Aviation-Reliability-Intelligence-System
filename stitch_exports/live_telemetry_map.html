@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Aviation Reliability Intelligence - Live Telemetry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data overlays */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #434656; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b7c4ff",
+                        "outline": "#8d90a2",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#353940",
+                        "primary-container": "#0052ff",
+                        "secondary-container": "#fd8b00",
+                        "on-primary-fixed": "#001452",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-primary": "#002682",
+                        "on-primary-container": "#dfe3ff",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface": "#dfe2eb",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-on-surface": "#2d3137",
+                        "on-background": "#dfe2eb",
+                        "surface-container-lowest": "#0a0e14",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#690003",
+                        "on-surface-variant": "#c3c5d9",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "tertiary-container": "#cc0d11",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-tertiary-container": "#ffddd8",
+                        "tertiary": "#ffb4aa",
+                        "background": "#10141a",
+                        "surface-container-high": "#262a31",
+                        "surface-tint": "#b7c4ff",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "surface-container": "#1c2026",
+                        "on-error": "#690005",
+                        "inverse-primary": "#004ced",
+                        "outline-variant": "#434656",
+                        "surface-container-highest": "#31353c",
+                        "surface": "#10141a",
+                        "surface-dim": "#10141a",
+                        "surface-variant": "#31353c",
+                        "on-secondary-container": "#603100",
+                        "error": "#ffb4ab",
+                        "secondary": "#ffb77d",
+                        "surface-container-low": "#181c22",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-secondary": "#4d2600",
+                        "inverse-surface": "#dfe2eb",
+                        "on-primary-fixed-variant": "#0038b6"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body overflow-hidden selection:bg-primary/30">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#181c22]/80 backdrop-blur-xl shadow-[0_0_40px_rgba(0,82,255,0.06)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#b7c4ff] text-2xl" data-icon="search">search</span>
+<h1 class="font-headline font-bold text-on-surface text-lg tracking-tight">Aviation Reliability</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6">
+<span class="text-[#b7c4ff] font-headline font-bold cursor-pointer">Map</span>
+<span class="text-[#434656] font-headline font-bold hover:text-[#b7c4ff] transition-colors cursor-pointer">Dashboard</span>
+<span class="text-[#434656] font-headline font-bold hover:text-[#b7c4ff] transition-colors cursor-pointer">History</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Minimalist user profile avatar icon in circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeGQpnzfmsXXh7U2Px4a1GVGrnsvmvbD6wSopb1qPD8LqPcK34D6h2sWtbsOqF4NNuK1BKZIAfQUv21aewioRdUTTyRk_1g25pYRnUTYH3h_r2lBbdEHHTVmEVFoZMHETExGIH828MWlnt2HEEiUQ8y787jCcc0zeqwv6JXioGTAFfo45kUeZMA2mvywVk6JHeBMKvA4vfOSwdo8t2a5wvM7DqJ7alPxfv8LYhrw-sOMgD-GsgOsbhK89VU07lOxj3ljTkE3ZHfuY"/>
+</div>
+</div>
+</header>
+<!-- Map Canvas (Leaflet-style Dark Theme) -->
+<main class="relative h-screen w-full pt-16 pb-20 overflow-hidden bg-surface-container-lowest">
+<!-- Mock Map Background -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="Dark stylized radar map with grid lines and oceanic terrain" data-location="Mumbai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQGNSFBwWDJvFil4iiSQlUXz58B5nj-OlUVUEQ6l5THuoO0g8tDvbnN9vkbm02gAfvhQUfxR2Xgu54cuuB23bstWK29L420f4ZJ7xu34OTq7TBSrnYjptmUkLQsZQchXaV34rY8PskdDsvBRjLFcTnMQNTjxZoY_fCriM9SivYFRddNF3JaTyvkupVzJsuW-9kXYroaHJH2V6Uph2jCKHunNNihmuUozX92vQYYu6aY4S3IP5Pjx2a0dyHb5ARnPiT3MZbajUtQak"/>
+<!-- Dynamic Telemetry Overlay (Atmospheric HUD elements) -->
+<div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute inset-0 pointer-events-none ring-[100px] ring-inset ring-background/20 blur-3xl"></div>
+</div>
+<!-- Floating Search Bar -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-20">
+<div class="flex items-center bg-surface-container-highest/60 backdrop-blur-xl rounded-full px-5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline" data-icon="travel_explore">travel_explore</span>
+<input class="bg-transparent border-none text-on-surface focus:ring-0 w-full ml-3 text-sm placeholder:text-outline/60" placeholder="Search tail number or flight..." type="text"/>
+<span class="material-symbols-outlined text-primary" data-icon="settings_input_component">settings_input_component</span>
+</div>
+</div>
+<!-- Live Markers (SVG Airplane Symbols) -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- Flight AI204 -->
+<div class="absolute top-[35%] left-[42%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<svg class="w-8 h-8 text-primary drop-shadow-[0_0_8px_rgba(183,196,255,0.6)] transition-transform duration-500" fill="currentColor" style="transform: rotate(145deg);" viewbox="0 0 24 24">
+<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"></path>
+</svg>
+<div class="mt-2 bg-surface-container/90 backdrop-blur-md px-2 py-1 rounded-md border border-outline-variant/20 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-[10px] font-mono font-bold text-primary tracking-tighter">AI204 | 32,000FT</p>
+</div>
+</div>
+</div>
+<!-- Flight EK505 -->
+<div class="absolute top-[58%] left-[25%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<svg class="w-6 h-6 text-secondary-fixed-dim drop-shadow-[0_0_8px_rgba(255,183,125,0.4)]" fill="currentColor" style="transform: rotate(280deg);" viewbox="0 0 24 24">
+<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"></path>
+</svg>
+<div class="mt-2 bg-surface-container/90 backdrop-blur-md px-2 py-1 rounded-md border border-outline-variant/20 shadow-xl">
+<p class="text-[10px] font-mono font-bold text-secondary-fixed-dim tracking-tighter">EK505 | 14,500FT</p>
+</div>
+</div>
+</div>
+<!-- Flight LUF12 -->
+<div class="absolute top-[20%] left-[70%] pointer-events-auto cursor-pointer group">
+<div class="relative flex flex-col items-center">
+<svg class="w-7 h-7 text-tertiary-fixed-dim drop-shadow-[0_0_8px_rgba(255,180,170,0.4)]" fill="currentColor" style="transform: rotate(45deg);" viewbox="0 0 24 24">
+<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- HUD: Live Auto Toggle & Status -->
+<div class="absolute top-36 right-4 z-20 flex flex-col gap-3">
+<div class="bg-surface-container-high/80 backdrop-blur-xl p-3 rounded-xl border border-outline-variant/10 shadow-lg flex flex-col items-center gap-2">
+<span class="text-[9px] uppercase font-bold tracking-[0.2em] text-outline">Live Auto</span>
+<div class="w-10 h-5 bg-primary-container rounded-full relative shadow-inner cursor-pointer">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-on-primary-container rounded-full shadow-md"></div>
+</div>
+</div>
+<div class="bg-surface-container-high/80 backdrop-blur-xl p-3 rounded-xl border border-outline-variant/10 shadow-lg flex flex-col items-start gap-1">
+<span class="text-[9px] uppercase font-bold tracking-[0.2em] text-outline">System Time</span>
+<span class="text-xs font-mono font-medium text-primary tracking-widest">14:24:58 IST</span>
+</div>
+</div>
+<!-- HUD: Legend (Altitude) -->
+<div class="absolute bottom-24 left-6 z-20">
+<div class="bg-surface-container-low/60 backdrop-blur-2xl p-4 rounded-xl border border-outline-variant/10 shadow-[0_8px_32px_rgba(0,82,255,0.05)]">
+<h4 class="text-[10px] uppercase font-bold tracking-[0.15em] text-outline mb-3">Altitude (FT)</h4>
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#b7c4ff]"></div>
+<span class="text-[10px] font-mono text-on-surface/80">30,000+</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim shadow-[0_0_8px_#ffb77d]"></div>
+<span class="text-[10px] font-mono text-on-surface/80">15,000 - 30,000</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim shadow-[0_0_8px_#ffb4aa]"></div>
+<span class="text-[10px] font-mono text-on-surface/80">Below 15,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- HUD: Telemetry Quick Access List (Asymmetric Bento style) -->
+<div class="absolute bottom-24 right-6 z-20 w-32 hidden sm:block">
+<div class="flex flex-col gap-2">
+<div class="bg-surface-container/60 backdrop-blur-lg p-3 rounded-lg border border-outline-variant/10">
+<p class="text-[8px] uppercase text-outline mb-1">Fleet Health</p>
+<p class="text-lg font-headline font-bold text-primary">98.4<span class="text-[10px] ml-0.5">%</span></p>
+</div>
+<div class="bg-surface-container/60 backdrop-blur-lg p-3 rounded-lg border border-outline-variant/10">
+<p class="text-[8px] uppercase text-outline mb-1">Active Flights</p>
+<p class="text-lg font-headline font-bold text-secondary">142</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-[#181c22]/90 backdrop-blur-2xl shadow-[0_-8px_32px_rgba(0,82,255,0.1)] rounded-t-xl">
+<!-- Map (Active) -->
+<div class="flex flex-col items-center justify-center text-[#b7c4ff] bg-gradient-to-br from-[#b7c4ff]/10 to-[#0052ff]/20 rounded-xl px-4 py-1.5 active:scale-90 duration-150 transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label text-[10px] font-medium tracking-wide uppercase">Map</span>
+</div>
+<!-- Dashboard -->
+<div class="flex flex-col items-center justify-center text-[#434656] px-4 py-1.5 hover:text-[#b7c4ff] active:scale-90 duration-150 transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label text-[10px] font-medium tracking-wide uppercase">Dashboard</span>
+</div>
+<!-- History -->
+<div class="flex flex-col items-center justify-center text-[#434656] px-4 py-1.5 hover:text-[#b7c4ff] active:scale-90 duration-150 transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-label text-[10px] font-medium tracking-wide uppercase">History</span>
+</div>
+<!-- Alerts -->
+<div class="flex flex-col items-center justify-center text-[#434656] px-4 py-1.5 hover:text-[#b7c4ff] active:scale-90 duration-150 transition-all cursor-pointer">
+<div class="relative">
+<span class="material-symbols-outlined mb-1" data-icon="notifications">notifications</span>
+<div class="absolute top-0 right-0 w-1.5 h-1.5 bg-error rounded-full ring-2 ring-[#181c22]"></div>
+</div>
+<span class="font-label text-[10px] font-medium tracking-wide uppercase">Alerts</span>
+</div>
+</nav>
+<!-- Floating Action Element: Radar Refresh (Hidden on Detail Screens) -->
+<div class="fixed bottom-28 right-6 z-50">
+<button class="w-14 h-14 bg-gradient-to-br from-primary to-primary-container rounded-full flex items-center justify-center shadow-[0_12px_40px_rgba(0,82,255,0.4)] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-on-primary text-2xl" data-icon="refresh">refresh</span>
+</button>
+</div>
+</body></html>

@@ -1,0 +1,61 @@
+# ── Aviation Reliability Intelligence Platform ──
+# Docker Compose: PostgreSQL + FastAPI + Metabase
+# ────────────────────────────────────────────────
+
+services:
+  # ── PostgreSQL Database ─────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: arip-postgres
+    environment:
+      POSTGRES_USER: etl_admin
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: airline_metrics_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U etl_admin -d airline_metrics_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ── FastAPI Application ─────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arip-api
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://etl_admin:supersecretpassword@db:5432/airline_metrics_db
+
+  # ── Metabase Dashboard ──────────────────────────
+  metabase:
+    image: metabase/metabase:latest
+    container_name: arip-metabase
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: airline_metrics_db
+      MB_DB_PORT: 5432
+      MB_DB_USER: etl_admin
+      MB_DB_PASS: supersecretpassword
+      MB_DB_HOST: db
+    volumes:
+      - metabase-data:/metabase-data
+
+volumes:
+  pgdata:
+  metabase-data:

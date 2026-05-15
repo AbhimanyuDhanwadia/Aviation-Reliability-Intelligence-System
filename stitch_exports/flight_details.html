@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aviation Reliability Intelligence - Flight Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b7c4ff",
+                        "outline": "#8d90a2",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#353940",
+                        "primary-container": "#0052ff",
+                        "secondary-container": "#fd8b00",
+                        "on-primary-fixed": "#001452",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-primary": "#002682",
+                        "on-primary-container": "#dfe3ff",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface": "#dfe2eb",
+                        "tertiary-fixed": "#ffdad5",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-on-surface": "#2d3137",
+                        "on-background": "#dfe2eb",
+                        "surface-container-lowest": "#0a0e14",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#690003",
+                        "on-surface-variant": "#c3c5d9",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "tertiary-container": "#cc0d11",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-tertiary-container": "#ffddd8",
+                        "tertiary": "#ffb4aa",
+                        "background": "#10141a",
+                        "surface-container-high": "#262a31",
+                        "surface-tint": "#b7c4ff",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "surface-container": "#1c2026",
+                        "on-error": "#690005",
+                        "inverse-primary": "#004ced",
+                        "outline-variant": "#434656",
+                        "surface-container-highest": "#31353c",
+                        "surface": "#10141a",
+                        "surface-dim": "#10141a",
+                        "surface-variant": "#31353c",
+                        "on-secondary-container": "#603100",
+                        "error": "#ffb4ab",
+                        "secondary": "#ffb77d",
+                        "surface-container-low": "#181c22",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-secondary": "#4d2600",
+                        "inverse-surface": "#dfe2eb",
+                        "on-primary-fixed-variant": "#0038b6"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(28, 32, 38, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #434656;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#181c22]/80 backdrop-blur-xl shadow-[0_0_40px_rgba(0,82,255,0.06)]">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-[#31353c]/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold text-on-surface tracking-tight text-lg">Aviation Reliability</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 rounded-full hover:bg-[#31353c]/50 transition-colors active:scale-95 duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold text-on-primary-container ring-2 ring-primary/20">
+                JD
+            </div>
+</div>
+</header>
+<main class="pt-20 px-4 space-y-6">
+<!-- Flight Header Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-secondary font-headline text-sm font-medium tracking-widest uppercase">Active Mission</span>
+<h2 class="text-4xl font-headline font-bold text-primary tracking-tighter">AI-123</h2>
+</div>
+<div class="text-right">
+<span class="block text-[10px] text-outline uppercase font-bold">Registry</span>
+<span class="text-on-surface font-mono">VT-ANX</span>
+</div>
+</div>
+<!-- Route Info Glass Card -->
+<div class="glass-card p-5 rounded-xl border border-outline-variant/10 shadow-[0_0_40px_rgba(0,82,255,0.06)] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3 opacity-10">
+<span class="material-symbols-outlined text-6xl">flight_takeoff</span>
+</div>
+<div class="flex justify-between items-center relative z-10">
+<div class="text-center">
+<div class="text-2xl font-headline font-bold">DEL</div>
+<div class="text-[10px] text-outline uppercase">Indira Gandhi Intl</div>
+<div class="text-sm font-mono mt-1">14:20 <span class="text-[10px] opacity-60">IST</span></div>
+</div>
+<div class="flex-1 px-4 flex flex-col items-center">
+<div class="w-full h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent relative">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background p-1">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+</div>
+<div class="mt-4 px-3 py-1 bg-secondary-container/10 border border-secondary-container/20 rounded-full">
+<span class="text-[10px] text-secondary-fixed-dim font-bold uppercase tracking-widest">Delayed +45m</span>
+</div>
+</div>
+<div class="text-center">
+<div class="text-2xl font-headline font-bold">BOM</div>
+<div class="text-[10px] text-outline uppercase">Chhatrapati Shivaji</div>
+<div class="text-sm font-mono mt-1">16:35 <span class="text-[10px] opacity-60">IST</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics Summary Cards - Bento Style -->
+<section class="grid grid-cols-2 gap-4">
+<div class="surface-container-low p-4 rounded-xl space-y-1 shadow-sm">
+<span class="text-[10px] text-outline uppercase font-bold tracking-wider">Max Delay</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-headline font-bold text-tertiary">112</span>
+<span class="text-[10px] text-outline">MINS</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[70%]"></div>
+</div>
+</div>
+<div class="surface-container-low p-4 rounded-xl space-y-1 shadow-sm">
+<span class="text-[10px] text-outline uppercase font-bold tracking-wider">Total Snapshots</span>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-headline font-bold text-primary">842</span>
+<span class="text-[10px] text-outline">PTS</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[85%]"></div>
+</div>
+</div>
+</section>
+<!-- Delay Timeline Chart (Simulated Recharts) -->
+<section class="space-y-3">
+<div class="flex justify-between items-center">
+<h3 class="font-headline font-bold text-on-surface uppercase tracking-widest text-xs">Delay reliability trend</h3>
+<span class="text-[10px] text-outline font-mono">LAST 24H</span>
+</div>
+<div class="surface-container-low p-6 rounded-xl h-48 relative flex items-end justify-between gap-2 overflow-hidden">
+<!-- Grid Lines -->
+<div class="absolute inset-x-0 top-6 border-t border-outline-variant/10"></div>
+<div class="absolute inset-x-0 top-1/2 border-t border-outline-variant/10"></div>
+<div class="absolute inset-x-0 bottom-12 border-t border-outline-variant/10"></div>
+<!-- Bars -->
+<div class="relative w-full h-full flex items-end justify-between gap-1.5 z-10">
+<div class="bg-primary/20 w-full rounded-t-sm h-[20%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[35%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[45%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[25%]"></div>
+<div class="bg-secondary-container/40 w-full rounded-t-sm h-[65%] ring-1 ring-secondary/30"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[30%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[40%]"></div>
+<div class="bg-tertiary-container/40 w-full rounded-t-sm h-[85%] ring-1 ring-tertiary/30"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[20%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[15%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[25%]"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-[35%]"></div>
+</div>
+<!-- Chart Labels -->
+<div class="absolute bottom-2 inset-x-6 flex justify-between text-[8px] font-mono text-outline">
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>00:00</span>
+</div>
+</div>
+</section>
+<!-- Telemetry Snapshot Table -->
+<section class="space-y-3">
+<h3 class="font-headline font-bold text-on-surface uppercase tracking-widest text-xs">Telemetry Log (IST)</h3>
+<div class="surface-container rounded-xl overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50">
+<th class="px-4 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Timestamp</th>
+<th class="px-4 py-3 text-[10px] font-bold text-outline uppercase tracking-wider">Status</th>
+<th class="px-4 py-3 text-[10px] font-bold text-outline uppercase tracking-wider text-right">Delay</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4 text-xs font-mono">14:45:02</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-xs font-medium">En Route</span>
+</div>
+</td>
+<td class="px-4 py-4 text-xs font-mono text-right text-secondary">+45m</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4 text-xs font-mono">14:30:15</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-xs font-medium">Taxiing</span>
+</div>
+</td>
+<td class="px-4 py-4 text-xs font-mono text-right text-secondary">+42m</td>
+</tr>
+<tr class="bg-surface-container-lowest/30 hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4 text-xs font-mono">14:15:00</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-xs font-medium">Gate Hold</span>
+</div>
+</td>
+<td class="px-4 py-4 text-xs font-mono text-right text-tertiary">+38m</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4 text-xs font-mono">14:00:22</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-xs font-medium">Scheduled</span>
+</div>
+</td>
+<td class="px-4 py-4 text-xs font-mono text-right text-outline">--</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-[#181c22]/90 backdrop-blur-2xl shadow-[0_-8px_32px_rgba(0,82,255,0.1)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-[#434656] px-4 py-1.5 hover:text-[#b7c4ff] transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">map</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#b7c4ff] bg-gradient-to-br from-[#b7c4ff]/10 to-[#0052ff]/20 rounded-xl px-4 py-1.5 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#434656] px-4 py-1.5 hover:text-[#b7c4ff] transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#434656] px-4 py-1.5 hover:text-[#b7c4ff] transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">notifications</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">Alerts</span>
+</a>
+</nav>
+</body></html>
