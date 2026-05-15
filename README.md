@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ✈️ Aviation Reliability Intelligence Platform
 
 A full-stack **aviation intelligence platform** that tracks live flights, visualises global air traffic on a 3D globe (with an interactive 2D map fallback), and uses AI to predict delay risks. Designed for both everyday passengers and aviation professionals.
@@ -56,3 +57,7 @@ npm install && npm run dev
 ```
 
 Visit the app at `http://localhost:5173`.
+=======
+# Aviation-Reliability-Intelligence-System
+A full-stack aviation intelligence platform featuring real-time FlightRadar24 telemetry tracking, a Medallion architecture PostgreSQL data pipeline, and predictive machine learning models for flight delay analysis
+>>>>>>> 8310136c861c55679a900f946f4d9bdc97868362
