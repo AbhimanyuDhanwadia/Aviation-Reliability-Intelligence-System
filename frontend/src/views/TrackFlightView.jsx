@@ -9,8 +9,9 @@ import {
   Clock, Radio, Activity, RefreshCw, Map as MapIcon, ShieldCheck,
 } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { API_BASE_URL } from '../config';
 
-const API_BASE = 'http://localhost:8000';
+const API_BASE = API_BASE_URL;
 
 // Animate a numeric value from 0 → target using rAF
 function useAnimatedCount(target, trigger, duration = 900) {

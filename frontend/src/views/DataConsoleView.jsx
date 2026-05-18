@@ -13,8 +13,9 @@ import {
   ChevronRight, Server, Cpu, ShieldCheck,
   Zap, HardDrive, BarChart3
 } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
-const API_BASE   = 'http://localhost:8000';
+const API_BASE   = API_BASE_URL;
 const MAX_ROWS   = 10;
 const POLL_MS    = 30_000; // 30 s silent poll
 

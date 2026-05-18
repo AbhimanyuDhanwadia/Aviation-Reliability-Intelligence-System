@@ -6,8 +6,9 @@ import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { BarChart3, TrendingUp, Plane, AlertCircle, RefreshCw } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { API_BASE_URL } from '../config';
 
-const API_BASE = 'http://localhost:8000';
+const API_BASE = API_BASE_URL;
 
 const AIRLINES = [
   { code: 'AI',  name: 'Air India',  color: '#b7c4ff' },

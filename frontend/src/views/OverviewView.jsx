@@ -4,8 +4,9 @@
  */
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Globe, Map, Brain, BarChart3, Satellite, Database, ChevronRight, ArrowDown, Plane, Search } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
-const API_BASE = 'http://localhost:8000';
+const API_BASE = API_BASE_URL;
 
 function useScrollReveal(threshold = 0.12) {
   const ref = useRef(null);

@@ -8,8 +8,9 @@ import {
   Map as MapIcon, LayoutDashboard, History, Bell
 } from 'lucide-react';
 import TopNav from '../components/TopNav';
+import { API_BASE_URL } from '../config';
 
-const API_BASE = 'http://localhost:8000';
+const API_BASE = API_BASE_URL;
 
 const KPIS = [
   { label: 'Fleet On-Time Score', key: 'fleetHealth', icon: Plane, color: 'text-primary', trend: '+1.2%', up: true, unit: '%' },

@@ -11,6 +11,7 @@ import { AIRPORT_COORDS, hashCallsignToRoute } from '../utils/airports';
 import Map2DView from '../features/map/Map2DView';
 import { useMapTelemetry } from '../features/map/useMapTelemetry';
 import { COUNTRY_BOUNDS, REGION_BOUNDS, DEFAULT_BOUNDS } from '../utils/geoData';
+import { API_BASE_URL } from '../config';
 
 const COUNTRY_NAMES = Object.keys(COUNTRY_BOUNDS);
 const REGION_NAMES  = Object.keys(REGION_BOUNDS);
@@ -250,7 +251,7 @@ export default function LiveRadarView({ onTabChange }) {
     if (!searchQuery.trim()) return;
     setSearchLoading(true);
     try {
-      const res = await fetch(`http://localhost:8000/flight/${encodeURIComponent(searchQuery.trim())}`);
+      const res = await fetch(`${API_BASE_URL}/flight/${encodeURIComponent(searchQuery.trim())}`);
       const data = await res.json();
       if (data && data.latitude && data.longitude) {
         // Mock a telemetry object so it renders like a live flight
