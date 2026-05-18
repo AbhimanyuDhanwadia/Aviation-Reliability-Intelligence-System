@@ -287,8 +287,16 @@ UPSERT_SILVER_SQL = text("""
 
 HISTORY_SQL = text("""
     SELECT response_id, raw_payload, fetched_at
-    FROM bronze.api_responses
-    WHERE flight_number = ANY(:callsigns)
+    FROM (
+        SELECT response_id, f AS raw_payload, fetched_at
+        FROM bronze.api_responses,
+        LATERAL jsonb_array_elements(raw_payload) AS f
+        WHERE flight_number = 'BATCH' AND f->>'flight_number' = ANY(:callsigns)
+        UNION ALL
+        SELECT response_id, raw_payload, fetched_at
+        FROM bronze.api_responses
+        WHERE flight_number = ANY(:callsigns)
+    ) sub
     ORDER BY fetched_at ASC
 """)
 
@@ -714,7 +722,11 @@ def get_flight_history(flight_number: str):
     for row in rows:
         payload = row.raw_payload if isinstance(row.raw_payload, dict) else json.loads(row.raw_payload)
         status = payload.get("status", "unknown")
-        delay = payload.get("delay", {}).get("estimated_delay_minutes", 0)
+        delay = 0
+        if "estimated_delay_minutes" in payload:
+            delay = payload["estimated_delay_minutes"]
+        elif "delay" in payload and isinstance(payload["delay"], dict):
+            delay = payload["delay"].get("estimated_delay_minutes", 0)
         history.append({
             "timestamp": row.fetched_at.isoformat(),
             "status": status,
@@ -755,7 +767,11 @@ def get_flight_summary(flight_number: str):
     for row in rows:
         payload = row.raw_payload if isinstance(row.raw_payload, dict) else json.loads(row.raw_payload)
         status = payload.get("status", "unknown")
-        delay = payload.get("delay", {}).get("estimated_delay_minutes", 0)
+        delay = 0
+        if "estimated_delay_minutes" in payload:
+            delay = payload["estimated_delay_minutes"]
+        elif "delay" in payload and isinstance(payload["delay"], dict):
+            delay = payload["delay"].get("estimated_delay_minutes", 0)
         if delay > max_delay:
             max_delay = delay
         if status == "cancelled":
@@ -1126,6 +1142,10 @@ async def find_telemetry(callsign: str):
             return ac.to_dict()
             
     raise HTTPException(status_code=404, detail=f"No live telemetry found for {callsign}")
+
+
+
+
 
 
 # ── Entry point ───────────────────────────────────────────
